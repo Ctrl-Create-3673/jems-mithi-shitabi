@@ -19,6 +19,8 @@ const BOOKING_HEADERS = ["Booking ID", "Created At", "Source", "Name", "Mobile",
 const B = { id: 0, created: 1, source: 2, name: 3, mobile: 4, its: 5, thaals: 6, cards: 7, due: 8, status: 9,
   paid: 10, mode: 11, ref: 12, receivedBy: 13, paidAt: 14, notes: 15, updated: 16, updatedBy: 17 };
 const TEAM_HEADERS = ["ITS", "Name", "Role", "Password"];
+const FEEDBACK_HEADERS = ["Submitted At", "Name", "Mobile", "Came As", "Overall", "Food", "Arrangements", "Liked Most", "Suggestions"];
+const CAME_AS = ["Parent", "Guest", "Student", "Teacher"];
 const EXPENSE_HEADERS = ["Expense ID", "Date", "Item", "Category", "Amount", "Paid By", "Note", "Added At", "Added By"];
 
 /************************************************
@@ -191,6 +193,19 @@ const ACTIONS = {
     return r;
   } },
 
+  feedback: { public: true, run: function (req) {
+    if (req.website) throw new Error("Bad request."); // honeypot
+    const overall = int(req.overall, 1, 5, "Overall rating");
+    const food = int(req.food || 0, 0, 5, "Food rating"), arr = int(req.arrangements || 0, 0, 5, "Arrangements rating");
+    const mob = String(req.mobile || "").trim() ? mobile(req.mobile) : "";
+    const cache = CacheService.getScriptCache(), key = mob && "f:" + mob;
+    if (key && cache.get(key)) throw new Error("Thank you, we already have your feedback from this number.");
+    tab("Feedback", FEEDBACK_HEADERS).appendRow([new Date(), clean(req.name, 80), mob, CAME_AS.indexOf(req.cameAs) >= 0 ? req.cameAs : "",
+      overall, food || "", arr || "", clean(req.liked, 1000), clean(req.suggestions, 1000)]);
+    if (key) cache.put(key, "1", 600);
+    return {};
+  } },
+
   lookup: { public: true, run: function (req) {
     const id = clean(req.id, 30).toUpperCase(), mob = String(req.mobile || "").replace(/\D/g, "").slice(-10);
     const b = readBookings().find(x => x.id.toUpperCase() === id && x.mobile.slice(-10) === mob);
@@ -344,6 +359,8 @@ function setupSheets() {
   const t = tab("Team", TEAM_HEADERS); style(t, TEAM_HEADERS.length);
   t.getRange(2, 1, t.getMaxRows() - 1, 4).setNumberFormat("@");
   t.getRange(2, 3, t.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["Staff", "Admin"], true).build());
+  const f = tab("Feedback", FEEDBACK_HEADERS); style(f, FEEDBACK_HEADERS.length);
+  f.getRange(2, 3, f.getMaxRows() - 1, 1).setNumberFormat("@");
   const def = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Sheet1");
   if (def && def.getLastRow() === 0) SpreadsheetApp.getActiveSpreadsheet().deleteSheet(def);
 }

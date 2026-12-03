@@ -349,3 +349,19 @@ tr.is-cancelled td { opacity: .55; } tr.is-cancelled td:last-child { opacity: 1;
   .counters { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 6rem 1fr auto; }
 }
+
+/* Feedback: star ratings and a 4-way choice */
+.stars { display: flex; gap: 4px; }
+.stars label { position: relative; cursor: pointer; }
+.stars input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.stars span { display: block; font-size: 34px; line-height: 1; color: var(--line); transition: color .15s, transform .15s; }
+.stars label.on span { color: var(--gold); }
+.stars label:hover span { transform: scale(1.12); }
+.stars input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.seg4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+@media (max-width: 420px) { .seg4 { grid-template-columns: 1fr 1fr; } }
+.seg4 label { position: relative; cursor: pointer; }
+.seg4 input { position: absolute; opacity: 0; inset: 0; }
+.seg4 span { display: block; text-align: center; padding: 11px 4px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 600; transition: all .2s; }
+.seg4 input:checked + span { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 15%, transparent); color: var(--ink); }
+.seg4 input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }

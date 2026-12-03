@@ -3,7 +3,7 @@
 Booking and records site for the Mithi Shitabi organised by the Class 10 girls of Jamali English Medium School, Dholka.
 Thursday 3 December 2026 (24 Jamadal Ukhra 1448), 7:00 PM, Dholka Masjid Sehen.
 
-- **Parents:** read the invite and menu, book thaals and cards, check their booking with booking ID + mobile.
+- **Parents:** read the invite and menu, book thaals and cards, check their booking with booking ID + mobile. Once the event starts, the Book tab becomes **Feedback**.
 - **Team (Staff role):** see the dashboard, add walk-in bookings, record cash or online payments, cancel or restore bookings, add expenses.
 - **Team (Admin role):** everything above, plus settings (thaal limit, prices, open or close booking), deleting expenses and the activity log.
 
@@ -28,6 +28,7 @@ After later changes to `Code.gs`, use Deploy → **Manage deployments** → Edit
 | Expenses | Every purchase, with category, amount and who paid |
 | Team | Who can log in: ITS, name shown in records, role (Staff / Admin), password |
 | Settings | Thaal price, card price, thaal limit (0 = none), booking open (YES / NO) |
+| Feedback | One row per feedback after the event: when, name and mobile (optional), came as, star ratings (overall, food, arrangements), what they liked, suggestions |
 | Audit Log | Every login, booking, payment, edit and cancellation, with who did it |
 
 Cancelled bookings stay in the sheet marked **Cancelled**; nothing is deleted.

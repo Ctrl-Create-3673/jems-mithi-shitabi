@@ -40,6 +40,11 @@
   var A = {
     event: function () { var s = db.settings; return { thaalPrice: s.thaalPrice, cardPrice: s.cardPrice, thaalLimit: s.thaalLimit, bookingOpen: s.bookingOpen, thaalsLeft: s.thaalLimit ? Math.max(0, s.thaalLimit - booked(db.bookings)) : null }; },
     book: function (q) { if (q.website) fail("Bad request."); if (!db.settings.bookingOpen) fail("Online booking is closed. Please contact the Class 10 girls."); return create(q, "Parent form", "Parent form"); },
+    feedback: function (q) {
+      if (q.website) fail("Bad request."); var o = int(q.overall, 1, 5, "Overall rating"); int(q.food || 0, 0, 5, "Food rating"); int(q.arrangements || 0, 0, 5, "Arrangements rating");
+      if (String(q.mobile || "").trim()) mobile(q.mobile);
+      (db.feedback = db.feedback || []).push({ time: now(), name: q.name, overall: o }); return {};
+    },
     lookup: function (q) { var b = db.bookings.find(function (x) { return x.id.toUpperCase() === String(q.id || "").trim().toUpperCase() && x.mobile === String(q.mobile || "").replace(/\D/g, "").slice(-10); }); if (!b) fail("No booking matches that ID and mobile number."); return { booking: b }; },
     staffLogin: function (q) {
       var team = { "11111111": "staff", "22222222": "admin" }, its = String(q.its || "").trim();
@@ -86,7 +91,7 @@
     saveSettings: function (q, u) { db.settings = { thaalLimit: int(q.thaalLimit || 0, 0, 2000, "Thaal limit"), thaalPrice: int(q.thaalPrice, 1, 100000, "Thaal price"), cardPrice: int(q.cardPrice, 0, 100000, "Card price"), bookingOpen: !!q.bookingOpen }; log(u.name, "Saved settings"); return {}; },
     audit: function () { return { log: db.log.slice(-150).reverse() }; }
   };
-  var PUBLIC = { event: 1, book: 1, lookup: 1, staffLogin: 1 }, ADMIN = { deleteExpense: 1, saveSettings: 1, audit: 1 };
+  var PUBLIC = { event: 1, book: 1, feedback: 1, lookup: 1, staffLogin: 1 }, ADMIN = { deleteExpense: 1, saveSettings: 1, audit: 1 };
   window.MS_MOCK = function (req) {
     return new Promise(function (resolve) {
       setTimeout(function () {

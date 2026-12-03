@@ -56,10 +56,11 @@
     li.appendChild(a); $("#contacts").appendChild(li);
   });
 
-  // Countdown to the event
+  // Countdown to the event; once it starts, the site switches from booking to feedback.
+  var OVER = new Date(EV.date) <= new Date();
   function tick() {
     var ms = new Date(EV.date) - new Date(), box = $("#countdown");
-    if (ms <= 0) { box.textContent = ""; box.appendChild(el("p", "muted", "The event has begun. Thank you for your support.")); return; }
+    if (ms <= 0) { box.textContent = ""; box.appendChild(el("p", "muted", "Thank you for joining us. Please tell us how the evening went.")); $("#fb-cta").hidden = false; return; }
     var parts = [["days", Math.floor(ms / 864e5)], ["hours", Math.floor(ms / 36e5) % 24], ["minutes", Math.floor(ms / 6e4) % 60]];
     box.textContent = "";
     parts.forEach(function (p) { var d = el("div", "cd"); d.appendChild(el("b", null, String(p[1]))); d.appendChild(el("small", null, p[0])); box.appendChild(d); });
@@ -79,9 +80,9 @@
       $("#c-thaal-price").textContent = rs(e.thaalPrice) + " each"; $("#c-card-price").textContent = rs(e.cardPrice) + " each";
       $("#left-box").hidden = e.thaalsLeft == null; if (e.thaalsLeft != null) $("#thaals-left").textContent = e.thaalsLeft;
       var closed = !e.bookingOpen || e.thaalsLeft === 0;
-      $("#closed-note").hidden = !closed;
+      $("#closed-note").hidden = !closed || OVER;
       if (e.thaalsLeft === 0) $("#closed-note").textContent = "All thaals are booked. You can still call the girls to ask about cards.";
-      $$('.invite a[href="#book"]').forEach(function (a) { a.hidden = closed; });
+      $$('.invite a[href="#book"]').forEach(function (a) { a.hidden = closed || OVER; });
       bookTotal();
   }
 
@@ -142,6 +143,26 @@
     }).catch(function (e) { say($("#status-alert"), e.message); }).finally(function () { busy(btn, false); });
   });
 
+  /* ---------- feedback (public) ---------- */
+  $$("[data-stars]").forEach(function (box) {
+    for (var i = 1; i <= 5; i++) {
+      var lb = el("label"), inp = el("input"); inp.type = "radio"; inp.name = "f-" + box.dataset.stars; inp.value = i; inp.setAttribute("aria-label", i + " out of 5");
+      lb.appendChild(inp); lb.appendChild(el("span", null, "★")); box.appendChild(lb);
+    }
+    box.addEventListener("change", function (ev) { $$("label", box).forEach(function (l, j) { l.classList.toggle("on", j < Number(ev.target.value)); }); });
+  });
+  function stars(k) { var c = $('input[name="f-' + k + '"]:checked'); return c ? Number(c.value) : 0; }
+  $("#fb-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var btn = $("button[type=submit]", this); say($("#fb-alert"));
+    if (!stars("overall")) return say($("#fb-alert"), "Choose a star rating for the overall evening.");
+    busy(btn, true);
+    api("feedback", { overall: stars("overall"), food: stars("food"), arrangements: stars("arrangements"), cameAs: $('input[name="f-as"]:checked').value,
+      liked: $("#f-liked").value.trim(), suggestions: $("#f-sugg").value.trim(), name: $("#f-name").value.trim(), mobile: $("#f-mobile").value, website: $("#f-website").value })
+      .then(function () { $("#fb-form").hidden = true; $("#fb-done").hidden = false; $("#fb-done").focus(); })
+      .catch(function (e) { say($("#fb-alert"), e.message); }).finally(function () { busy(btn, false); });
+  });
+
   /* ---------- staff login ---------- */
   $("#login-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -164,7 +185,7 @@
   $("#logout").addEventListener("click", function () { confirmDlg("Log out?", "You'll need the team code to log in again.", "Log out").then(function (y) { if (y) { logout(); toast("Logged out."); } }); });
 
   /* ---------- navigation ---------- */
-  var PUBLIC_NAV = [["invite", "Invite", "i-home"], ["book", "Book", "i-plus"], ["status", "My booking", "i-search"], ["staff", "Team", "i-lock"]];
+  var PUBLIC_NAV = [["invite", "Invite", "i-home"], OVER ? ["feedback", "Feedback", "i-edit"] : ["book", "Book", "i-plus"], ["status", "My booking", "i-search"], ["staff", "Team", "i-lock"]];
   var STAFF_NAV = [["dash", "Dashboard", "i-home"], ["bookings", "Bookings", "i-list"], ["expenses", "Expenses", "i-receipt"], ["invite", "Invite", "i-calendar"]];
   function buildNav() {
     var items = state.user ? STAFF_NAV.slice() : PUBLIC_NAV;
@@ -177,7 +198,7 @@
   }
   function markNav() { var v = view(); $$("[data-nav]").forEach(function (a) { if (a.dataset.nav === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
   var STAFF_VIEWS = { dash: 1, bookings: 1, expenses: 1, settings: 1 };
-  var TITLES = { invite: "Invite", book: "Book a thaal", status: "My booking", staff: "Team login", dash: "Dashboard", bookings: "Bookings", expenses: "Expenses", settings: "Settings" };
+  var TITLES = { invite: "Invite", book: "Book a thaal", status: "My booking", feedback: "Feedback", staff: "Team login", dash: "Dashboard", bookings: "Bookings", expenses: "Expenses", settings: "Settings" };
   function view() {
     var v = location.hash.slice(1) || "invite";
     if (!TITLES[v]) v = "invite";

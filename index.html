@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&family=Marcellus&display=swap">
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="stylesheet" href="css/app.css?v=3">
+  <link rel="stylesheet" href="css/app.css?v=4">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('ms-theme') || 'dark'; } catch (e) {}</script>
 </head>
 <body>
@@ -75,6 +75,7 @@
         <div class="price" id="left-box" hidden><small>Thaals left</small><b id="thaals-left">0</b></div>
       </div>
       <div class="actions">
+        <a class="btn gold" href="#feedback" id="fb-cta" hidden><svg class="ic"><use href="#i-edit"/></svg>Share your feedback</a>
         <a class="btn gold" href="#book"><svg class="ic"><use href="#i-plus"/></svg>Book your thaal</a>
         <a class="btn ghost" href="#status"><svg class="ic"><use href="#i-search"/></svg>Check my booking</a>
       </div>
@@ -153,6 +154,34 @@
       <button class="btn primary block" type="submit"><span>Check</span><i class="spin" aria-hidden="true"></i></button>
       <div id="status-result"></div>
     </form>
+  </section>
+
+  <!-- ============ FEEDBACK ============ -->
+  <section class="view" data-view="feedback" hidden>
+    <form class="panel stack narrow" id="fb-form" novalidate>
+      <div><p class="eyebrow">Mithi Shitabi · 3 December</p><h2>Share your feedback</h2><p class="muted">Thank you for joining us. Tell the Class 10 girls how the evening went.</p></div>
+      <fieldset class="field"><legend class="label">Overall evening</legend><div class="stars" data-stars="overall"></div></fieldset>
+      <fieldset class="field"><legend class="label">Thaal and food <span class="muted small">optional</span></legend><div class="stars" data-stars="food"></div></fieldset>
+      <fieldset class="field"><legend class="label">Arrangements and seating <span class="muted small">optional</span></legend><div class="stars" data-stars="arrangements"></div></fieldset>
+      <fieldset class="field"><legend class="label">I came as</legend>
+        <div class="seg4"><label><input type="radio" name="f-as" value="Parent" checked><span>Parent</span></label><label><input type="radio" name="f-as" value="Guest"><span>Guest</span></label><label><input type="radio" name="f-as" value="Student"><span>Student</span></label><label><input type="radio" name="f-as" value="Teacher"><span>Teacher</span></label></div>
+      </fieldset>
+      <div class="field"><label for="f-liked">What did you like most? <span class="muted small">optional</span></label><textarea id="f-liked" maxlength="1000" rows="3"></textarea></div>
+      <div class="field"><label for="f-sugg">What could be better next time? <span class="muted small">optional</span></label><textarea id="f-sugg" maxlength="1000" rows="3"></textarea></div>
+      <div class="form-row">
+        <div class="field grow"><label for="f-name">Your name <span class="muted small">optional</span></label><input id="f-name" autocomplete="name" maxlength="80"></div>
+        <div class="field grow"><label for="f-mobile">Mobile <span class="muted small">optional</span></label><input id="f-mobile" type="tel" inputmode="tel" autocomplete="tel"></div>
+      </div>
+      <input class="hp" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="alert" id="fb-alert" role="alert" hidden></p>
+      <button class="btn gold block" type="submit"><span>Send feedback</span><i class="spin" aria-hidden="true"></i></button>
+    </form>
+    <div class="panel done narrow" id="fb-done" hidden tabindex="-1">
+      <div class="done-mark"><svg class="ic"><use href="#i-check"/></svg></div>
+      <h2>Thank you!</h2>
+      <p class="muted">Your feedback has reached the Class 10 girls.</p>
+      <div class="actions"><a class="btn ghost" href="#invite">Back to invite</a></div>
+    </div>
   </section>
 
   <!-- ============ STAFF LOGIN ============ -->
@@ -290,8 +319,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=3"></script>
-<script>if (/[?&]demo\b/.test(location.search) || !window.MS_CONFIG.API_URL) document.write('<script src="js/mock.js?v=3"><\/script>');</script>
-<script src="js/app.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script>if (/[?&]demo\b/.test(location.search) || !window.MS_CONFIG.API_URL) document.write('<script src="js/mock.js?v=4"><\/script>');</script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
