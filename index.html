@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shitaabi 2026 · Feedback &amp; Review · JEMS</title>
-  <meta name="description" content="Share your feedback on Shitaabi 2026, conducted by the students of Jamali English Medium School, Dholka.">
+  <title>Shitaabi 2026 · Feedback · JEMS</title>
+  <meta name="description" content="Shitaabi 2026 feedback form, Class 10, Jamali English Medium School, Dholka.">
   <meta name="theme-color" content="#0b1428">
   <link rel="icon" type="image/png" href="assets/jems-crest.png">
+  <link rel="preload" href="assets/fonts/kanz-al-lulu.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&family=Marcellus&display=swap">
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="stylesheet" href="css/app.css?v=7">
+  <link rel="stylesheet" href="css/app.css?v=10">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('ms-theme') || 'dark'; } catch (e) {}</script>
 </head>
 <body>
@@ -34,34 +35,45 @@
 <main id="main" tabindex="-1">
   <p class="demo-tag" id="demo-tag" hidden>Demo mode · nothing is saved to the sheet.</p>
 
-  <form class="panel stack fb" id="fb-form" novalidate>
-    <div>
-      <p class="eyebrow">Shitaabi 2026</p>
-      <h1 class="fb-title">Feedback &amp; Review</h1>
-      <p class="muted">Your feedback is valuable to us. Kindly share your experience of today's Shitaabi conducted by the students of Jamali English Medium School.</p>
-      <p class="muted">Your responses will help us evaluate the arrangements, programme execution and overall experience, and identify areas for improvement in future Shitaabis.</p>
+  <!-- Lisan ud Dawat text is copied unchanged from Shitaabi.pages; it is written in the Kanz fonts' own encoding, so it only reads correctly in those fonts. -->
+  <form class="panel stack fb" id="fb-form" dir="rtl" novalidate>
+    <div class="stack-sm">
+      <h1 class="fb-title lsd-head">شتابي ثثروككرام فيدباك</h1>
+      <p class="lsd">الدرجة العاشرة نا فرزنددو يه مولاتنا فاطمة ع م ني شتابي عقد كيدي انسس الداعي الاجل سيدنا عالي قدر مفضل سيف الدين نا دل نسس خوش كيدو خدا تعالى اْقامولى ط ع نا سايا فرزندو نسس هميشة خوش راكهسس انسس اْمثل خير نا عمل كروا اثثر توفيق اْثثسس.</p>
+      <p class="lsd">اْثث شتابي ما شامل تهيا - شتابي انسس ثثروككرام ديكهوطط اهنا متعلق ايك فيدباك فوم موكلواما اْيو ؛ يه فيل كروا التماس.</p>
     </div>
 
-    <h2 class="fb-h">1. General information</h2>
-    <div class="field"><label for="f-name">Name <span class="muted small">optional</span></label><input id="f-name" autocomplete="name" maxlength="80"></div>
-    <fieldset class="field"><legend class="label">Your role</legend><div class="chips" data-choice="role"></div></fieldset>
+    <h2 class="fb-h lsd-head">١. المعلومات العامة</h2>
+    <div class="field"><label class="lsd" for="f-name">نام</label><input id="f-name" autocomplete="name" maxlength="80" dir="auto"></div>
+    <div class="form-row" dir="ltr">
+      <div class="field grow"><label for="f-its">ITS No</label><input id="f-its" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+      <div class="field grow"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" maxlength="120"></div>
+    </div>
 
-    <h2 class="fb-h">2. Feedback on different segments</h2>
-    <p class="muted small fb-scale">5 Excellent · 4 Very Good · 3 Good · 2 Needs Improvement · 1 Poor</p>
-    <div id="segments" class="stack"></div>
+    <h2 class="fb-h lsd-head">٢. تمارو Role</h2>
+    <fieldset class="field"><legend class="sr-only">Role</legend><div class="chips"><label><input type="radio" name="c-role" value="Guest"><span class="lsd">مظظمان</span></label><label><input type="radio" name="c-role" value="Parent"><span class="lsd">والدين</span></label><label><input type="radio" name="c-role" value="Teacher"><span class="lsd">ثثرهاؤنار</span></label><label><input type="radio" name="c-role" value="Student"><span class="lsd">ثثرهنار فرزند</span></label><label><input type="radio" name="c-role" value="Khidmat Guzaar"><span class="lsd">خدمة ككذار</span></label></div></fieldset>
 
-    <h2 class="fb-h">3. Overall experience</h2>
-    <fieldset class="field rate"><legend class="label">How would you rate your overall Shitaabi experience?</legend><div class="stars" data-stars="overall"></div><output class="rate-word" aria-hidden="true"></output></fieldset>
-    <fieldset class="field"><legend class="label">Which part of the Shitaabi did you appreciate the most? <span class="muted small">optional</span></legend><div class="chips" data-choice="appreciated"></div></fieldset>
+    <h2 class="fb-h lsd-head">٣. شتابي نا متعلق تمارا جه تأثرات ؛ .</h2>
+    <div class="fb-scale" dir="ltr"><b>Rating Scale:</b> 5 – Excellent · 4 – Very Good · 3 – Good · 2 – Needs Improvement · 1 – Poor</div>
+    <div class="stack">
+      <fieldset class="field rate"><legend class="label lsd">شتابي مجلس</legend><div class="stars" data-stars="majlis"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">بيضضهك نو انتظام</legend><div class="stars" data-stars="seating"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">برنامج ثثروككرام</legend><div class="stars" data-stars="barnamaj"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">جمن نو سواد</legend><div class="stars" data-stars="jaman"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">ثثورا شتابي نو انتظام</legend><div class="stars" data-stars="coordination"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">وقت ني ثثاثثندي</legend><div class="stars" data-stars="time"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+      <fieldset class="field rate"><legend class="label lsd">فرزندو نو شركة انسس تعظيم</legend><div class="stars" data-stars="students"></div><output class="rate-word" dir="ltr" aria-hidden="true"></output></fieldset>
+    </div>
 
-    <h2 class="fb-h">4. Suggestions &amp; improvements</h2>
-    <div class="field"><label for="f-liked">What did you like most about today's Shitaabi? <span class="muted small">optional</span></label><textarea id="f-liked" maxlength="1000" rows="3"></textarea></div>
-    <div class="field"><label for="f-better">What could have been organised better? <span class="muted small">optional</span></label><textarea id="f-better" maxlength="1000" rows="3"></textarea></div>
-    <div class="field"><label for="f-sugg">Do you have any suggestions for future Shitaabis? <span class="muted small">optional</span></label><textarea id="f-sugg" maxlength="1000" rows="3"></textarea></div>
+    <hr class="fb-rule">
+    <div class="field"><label class="lsd" for="f-sugg">تمارا كوئي تجاويز هويي انسس اهنسس بظظتر كروا واسططسس كوئي Suggestion هوئي.</label><textarea id="f-sugg" maxlength="1000" rows="3" dir="auto"></textarea></div>
+    <div class="field"><label class="lsd" for="f-liked">شتابي ني كئي وات تمسس زيادة ثثسند اْوي .؟</label><textarea id="f-liked" maxlength="1000" rows="3" dir="auto"></textarea></div>
+    <div class="field"><label class="lsd" for="f-better">كيا امور ما هجي زيادة بظظتر كرواني كوش كروي جوئيسس؟</label><textarea id="f-better" maxlength="1000" rows="3" dir="auto"></textarea></div>
+    <div class="field"><label class="lsd" for="f-future">ان اشاء الله اؤنار سالو ما شتابي نا واسطسس اْثثنسس سوطط اميد ؛؟</label><textarea id="f-future" maxlength="1000" rows="3" dir="auto"></textarea></div>
 
     <input class="hp" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="alert" id="fb-alert" role="alert" hidden></p>
-    <button class="btn gold block" type="submit"><span>Submit feedback</span><i class="spin" aria-hidden="true"></i></button>
+    <p class="alert" id="fb-alert" role="alert" dir="ltr" hidden></p>
+    <button class="btn gold block" type="submit" dir="ltr"><span>Submit feedback</span><i class="spin" aria-hidden="true"></i></button>
   </form>
 
   <div class="panel done fb" id="fb-done" hidden tabindex="-1">
@@ -71,7 +83,7 @@
   </div>
 </main>
 
-<script src="js/config.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>

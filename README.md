@@ -3,11 +3,13 @@
 Feedback form for Shitaabi 2026, conducted by the students of Jamali English Medium School, Dholka.
 Each response is saved as one row in the **Feedback** tab of the records Google Sheet.
 
-The form has four sections:
-1. **General information:** name (optional) and role.
-2. **Segment ratings (1–5):** Shitaabi Majlis, seating, Barnamaj programme, jaman, coordination, time management, student participation and discipline.
-3. **Overall experience:** an overall rating, plus the part they appreciated most.
-4. **Suggestions:** three open questions.
+The text is in Lisan ud Dawat, copied unchanged from `Shitaabi.pages`. It is typed in the Kanz fonts' own encoding (for example, "ثث" is drawn as پ), so it only reads correctly in **Kanz al Lulu**. The page loads that font from `assets/fonts/kanz-al-lulu.woff2`, a web subset with only the characters this page uses. To change the wording, re-subset the font from the full `.ttf` (kept locally, not in the repo).
+
+The form asks for:
+- name, ITS No and Email (all optional)
+- role (required)
+- a 1–5 star rating for each of the 7 parts (all required)
+- 4 open questions
 
 Add `?demo` to the address to try the form without saving anything.
 

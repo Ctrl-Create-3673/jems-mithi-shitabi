@@ -1,16 +1,15 @@
-/* Shitaabi 2026 feedback form. Keep ROLES and SEGMENTS in step with apps-script/Code.gs. */
+/* Shitaabi 2026 feedback form. Labels live in index.html (Lisan ud Dawat, Kanz fonts); keys must match apps-script/Code.gs. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var CFG = window.MS_CONFIG, DEMO = !CFG.API_URL || /[?&]demo\b/.test(location.search);
-  var ROLES = ["Guest", "Parent", "Teacher", "Student", "Khidmat Guzaar", "Other"];
-  var SEGMENTS = [["majlis", "Shitaabi Majlis"], ["seating", "Seating Arrangements"], ["barnamaj", "Barnamaj Programme"], ["jaman", "Jaman Arrangements"],
-    ["coordination", "Overall Coordination"], ["time", "Time Management"], ["students", "Student Participation and Discipline"]];
   var WORDS = ["Poor", "Needs Improvement", "Good", "Very Good", "Excellent"];
 
-  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function el(tag, text) { var n = document.createElement(tag); if (text != null) n.textContent = text; return n; }
   function say(msg) { var a = $("#fb-alert"); a.textContent = msg || ""; a.hidden = !msg; }
+  function val(id) { return $(id).value.trim(); }
+  function pick(name) { var c = $('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
 
   $("#theme").addEventListener("click", function () {
     var t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -18,44 +17,33 @@
   });
   $("#demo-tag").hidden = !DEMO;
 
-  // Segment rating rows
-  SEGMENTS.forEach(function (s) {
-    var fs = el("fieldset", "field rate"); fs.appendChild(el("legend", "label", s[1]));
-    var st = el("div", "stars"); st.dataset.stars = s[0]; fs.appendChild(st); fs.appendChild(el("output", "rate-word")).setAttribute("aria-hidden", "true");
-    $("#segments").appendChild(fs);
-  });
-  // Star widgets: 5 radios, highlighted up to the chosen one, with the scale word beside them
+  // Star widgets: 5 radios, filled up to the chosen one, with the scale word beside them
   $$("[data-stars]").forEach(function (box) {
     for (var i = 1; i <= 5; i++) {
       var lb = el("label"), inp = el("input"); inp.type = "radio"; inp.name = "r-" + box.dataset.stars; inp.value = i; inp.setAttribute("aria-label", i + " – " + WORDS[i - 1]);
-      lb.appendChild(inp); lb.appendChild(el("span", null, "★")); box.appendChild(lb);
+      lb.appendChild(inp); lb.appendChild(el("span", "★")); box.appendChild(lb);
     }
     box.addEventListener("change", function (ev) {
       var v = Number(ev.target.value);
       $$("label", box).forEach(function (l, j) { l.classList.toggle("on", j < v); });
-      box.parentNode.querySelector(".rate-word").textContent = WORDS[v - 1];
+      box.parentNode.querySelector(".rate-word").textContent = v + " – " + WORDS[v - 1];
       box.closest(".rate").classList.remove("missing");
     });
   });
-  // Single-choice chips
-  [["role", ROLES], ["appreciated", SEGMENTS.map(function (s) { return s[1]; })]].forEach(function (c) {
-    var box = $('[data-choice="' + c[0] + '"]');
-    c[1].forEach(function (v) { var lb = el("label"), inp = el("input"); inp.type = "radio"; inp.name = "c-" + c[0]; inp.value = v; lb.appendChild(inp); lb.appendChild(el("span", null, v)); box.appendChild(lb); });
-  });
-
-  function pick(name) { var c = $('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
 
   $("#fb-form").addEventListener("submit", function (ev) {
     ev.preventDefault(); say();
-    var ratings = {}, missing = [];
-    SEGMENTS.concat([["overall", "Overall experience"]]).forEach(function (s) {
-      ratings[s[0]] = Number(pick("r-" + s[0]));
-      if (!ratings[s[0]]) { missing.push(s[1]); $('[data-stars="' + s[0] + '"]').closest(".rate").classList.add("missing"); }
+    var ratings = {}, missing = 0;
+    $$("[data-stars]").forEach(function (box) {
+      var k = box.dataset.stars; ratings[k] = Number(pick("r-" + k));
+      if (!ratings[k]) { missing++; box.closest(".rate").classList.add("missing"); }
     });
-    if (!pick("c-role")) return say("Please choose your role.");
-    if (missing.length) { $(".rate.missing").scrollIntoView({ behavior: "smooth", block: "center" }); return say("Please rate: " + missing.join(", ") + "."); }
-    var body = { action: "feedback", name: $("#f-name").value.trim(), role: pick("c-role"), ratings: ratings, appreciated: pick("c-appreciated"),
-      liked: $("#f-liked").value.trim(), better: $("#f-better").value.trim(), suggestions: $("#f-sugg").value.trim(), website: $("#f-website").value };
+    if (val("#f-its") && !/^\d{8}$/.test(val("#f-its"))) return say("ITS No should be 8 digits.");
+    if (val("#f-email") && !$("#f-email").checkValidity()) return say("Please check the email address.");
+    if (!pick("c-role")) { $(".chips").scrollIntoView({ behavior: "smooth", block: "center" }); return say("Please choose your role."); }
+    if (missing) { $(".rate.missing").scrollIntoView({ behavior: "smooth", block: "center" }); return say("Please give a star rating to every part (" + missing + " left, outlined in red)."); }
+    var body = { action: "feedback", name: val("#f-name"), its: val("#f-its"), email: val("#f-email"), role: pick("c-role"), ratings: ratings,
+      suggestions: val("#f-sugg"), liked: val("#f-liked"), better: val("#f-better"), future: val("#f-future"), website: $("#f-website").value };
     var btn = $("button[type=submit]", this); btn.disabled = true; btn.classList.add("is-busy");
     var call = DEMO ? new Promise(function (r) { setTimeout(function () { console.log("demo feedback", body); r({ ok: true }); }, 400); })
       : fetch(CFG.API_URL, { method: "POST", body: JSON.stringify(body), redirect: "follow" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
